@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gosht Khata</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@500;700&family=Outfit:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Noto Nastaliq Urdu',serif;min-height:100vh;color:#fff;padding:12px 10px 100px;
+background:#fff}
+body.pad{padding-bottom:390px}
+main{max-width:560px;margin:auto}
+.date{direction:ltr;display:flex;align-items:center;gap:8px;background:linear-gradient(120deg,#1a1040,#4b2a9a);color:#fff;border-radius:26px;padding:8px;margin-bottom:12px;box-shadow:0 8px 22px #1a104044}
+.date .nav{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:#ffffff22;color:#fff;font:600 28px/1 Outfit,sans-serif;display:grid;place-items:center}.date .nav:active{background:#ffffff55}
+#dbtn{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:12px;border:0;background:none;color:#fff;font-family:Outfit,sans-serif;text-align:left}
+#dd{font-weight:800;font-size:40px;line-height:1}.dm{display:flex;flex-direction:column;line-height:1.35}#dtxt{font-weight:800;font-size:18px}#dsub{font-weight:600;font-size:13px;opacity:.75}
+#cal{position:fixed;inset:0;direction:ltr;background:#0008;backdrop-filter:blur(4px);z-index:12;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}#cal.open{opacity:1;pointer-events:auto}
+#calbox{width:100%;max-width:420px;background:#fff;color:#1a1040;border-radius:28px 28px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .25s;font-family:Outfit,sans-serif}#cal.open #calbox{transform:none}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.ch b{font-size:20px;font-weight:800}.ch button{width:42px;height:42px;border:0;border-radius:50%;background:#efedf7;color:#1a1040;font:600 24px/1 Outfit,sans-serif}
+.cw,#cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cw span{font-size:13px;font-weight:600;opacity:.5;padding:4px 0}
+#cg button,#cg i{height:44px}#cg button{border:0;border-radius:50%;background:none;color:#1a1040;font:600 17px Outfit,sans-serif;position:relative}
+#cg .tod{box-shadow:inset 0 0 0 2px #7928ca}#cg .sel{background:linear-gradient(135deg,#4b2a9a,#7928ca);color:#fff;box-shadow:0 4px 12px #7928ca66}
+#cg .has::after{content:"";position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#00b894}#cg .sel.has::after{background:#fff}
+.cf{display:flex;gap:8px;margin-top:10px}.cf button{flex:1;border:0;border-radius:16px;font:700 17px/2.4 'Noto Nastaliq Urdu',serif;background:#efedf7;color:#1a1040}.cf #ct{background:linear-gradient(90deg,#4b2a9a,#7928ca);color:#fff}
+h2{font-size:22px;line-height:2.4;text-align:center}
+.row{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--a),var(--b));border:2px solid #fff6;border-radius:22px;padding:8px 12px 12px;margin-bottom:10px;box-shadow:0 8px 20px #0004;transition:transform .2s;animation:in .5s backwards}
+@keyframes in{from{opacity:0;transform:translateY(20px)}}
+.row.on{transform:scale(1.02);border-color:#fff;box-shadow:0 0 0 4px #1a104055,0 10px 30px #0006}
+.top{display:flex;align-items:center;gap:10px}
+.ic{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;line-height:1;overflow:hidden;font-size:32px;background:#fff;border-radius:16px;width:52px;height:52px;display:grid;place-items:center;flex:none;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-4px) rotate(5deg)}}
+.name{flex:1;font-size:19px;font-weight:700;line-height:2.3;text-shadow:0 1px 4px #0007}
+.unit{font-family:inherit;border:0;border-radius:12px;background:#0004;color:#fff;font-size:14px;padding:2px 12px;line-height:2.2}
+.line{display:flex;direction:ltr;align-items:center;gap:8px}.line input{flex:1;min-width:0}.res::before{content:"= "}.res{white-space:nowrap;font:800 34px/1.4 Outfit,sans-serif;text-align:center;direction:ltr;text-shadow:0 3px 8px #0006}
+.res.pop{animation:pop .3s}@keyframes pop{50%{transform:scale(1.18)}}
+.res.bad{font-size:22px;color:#fff59d}
+input{width:100%;direction:ltr;text-align:center;font:600 22px Outfit,sans-serif;border:0;border-radius:14px;padding:10px;background:#fff;color:#1a1040;outline:0}
+.bar{display:flex;gap:10px;margin-top:10px}
+button{cursor:pointer;touch-action:manipulation}
+.big{flex:1;font:700 18px/2.6 'Noto Nastaliq Urdu',serif;border:0;border-radius:18px;color:#fff;background:linear-gradient(90deg,#00b09b,#96c93d);box-shadow:0 6px 16px #0005}
+.big.red{background:linear-gradient(90deg,#f12711,#f5af19)}
+#pad{position:fixed;bottom:0;left:0;right:0;direction:ltr;background:#160b33f2;padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:6px;transform:translateY(110%);transition:transform .25s;z-index:5;border-radius:22px 22px 0 0}
+body.pad #pad{transform:none}
+#pad button{font:800 23px Outfit,sans-serif;border:0;border-radius:12px;height:50px;color:#fff;background:#ffffff22}
+#pad .op{background:#7928ca}#pad .br{background:#0070f3}#pad .del{background:#ff4d4d}#pad .ok{background:#00b894}
+#pad #shut{grid-column:1/-1;background:#ff4d4d;font:700 17px/2 'Noto Nastaliq Urdu',serif;height:44px;direction:rtl}
+#pad button:active{transform:scale(.9);filter:brightness(1.5)}
+.spark{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:9}
+#view{position:fixed;inset:0;background:#000e;z-index:10;display:none;overflow:auto;padding:16px;text-align:center}
+#view img{width:100%;max-width:560px;border-radius:12px;margin:10px 0}
+.big.wa{background:linear-gradient(90deg,#128c7e,#25d366)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1a1040">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gosht Khata">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<main>
+<div class="date"><button class="nav" id="dprev" aria-label="Previous day">‹</button><button id="dbtn" aria-label="Pick date"><span id="dd"></span><span class="dm"><span id="dtxt"></span><span id="dsub"></span></span></button><button class="nav" id="dnext" aria-label="Next day">›</button></div>
+<div id="list"></div>
+<div class="bar"><button class="big wa" id="wa">💬 تصویر واٹس ایپ پر بھیجیں</button></div>
+<div class="bar">
+<button class="big" id="save">📸 تصویر محفوظ کریں</button>
+<button class="big red" id="clear">🗑️ سب صاف</button>
+</div>
+</main>
+<div id="pad"></div>
+<div id="cal"><div id="calbox"><div class="ch"><button id="cp" aria-label="Previous month">‹</button><b id="cm"></b><button id="cn" aria-label="Next month">›</button></div><div class="cw"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div><div id="cg"></div><div class="cf"><button id="ct">آج</button><button id="cx">بند کریں</button></div></div></div>
+<div id="view">
+<div class="bar"><button class="big" id="share">📤 محفوظ / شیئر</button><button class="big red" id="close">✖ بند کریں</button></div>
+<p>تصویر کو دبا کر رکھیں اور محفوظ کریں</p>
+<img id="img" alt="تصویر">
+</div>
+<script>
+const G=[
+['🥩 کچا گوشت',[['🐄','بیف کچا'],['🐐','مٹن کچا'],['🐔','چکن کچا'],['🍡','تکہ کچا'],['🍥','ملائی بوٹی کچا'],['🥓','کباب کچا'],['🦵','لیگ پیس کچا']]],
+['🍲 کڑاہی',[['🌶️','بیف ریڈ'],['🥘','بیف وائٹ'],['🍛','مٹن ریڈ'],['🍗','چکن ریڈ'],['🍜','چکن وائٹ']]],
+['🔥 باربی کیو',[['🍢','تکہ'],['🧈','ملائی بوٹی'],['🌭','کباب'],['🍖','لیگ پیس']]]];
+const C=[['#d7263d','#f0533f'],['#e8620c','#f59e0b'],['#6a1b9a','#9c3fe4'],['#00796b','#00a896']];
+const $=i=>document.getElementById(i),KEY='gosht-v3';
+const now=new Date(),iso=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+let days={},day=iso;try{days=JSON.parse(localStorage.getItem(KEY)).days||{}}catch(e){}
+const items=[];let cur=null;
+
+function calc(s){
+ s=s.replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632)
+  .replace(/[×xX]/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/٫/g,'.').replace(/\s/g,'');
+ if(!s)return null;
+ const t=s.match(/\d*\.?\d+\.?|./g);let i=0;
+ const pair={'(':')','{':'}','[':']'};
+ const fail=()=>{throw 1};
+ const expr=()=>{let v=term();while(t[i]=='+'||t[i]=='-')v=t[i++]=='+'?v+term():v-term();return v};
+ const term=()=>{let v=fac();while(t[i]=='*'||t[i]=='/'||pair[t[i]]){if(pair[t[i]])v*=fac();else v=t[i++]=='*'?v*fac():v/fac()}return v};
+ const fac=()=>{const c=t[i++];if(c=='-')return-fac();if(c=='+')return fac();
+  if(pair[c]){const v=expr();if(t[i++]!==pair[c])fail();return v}
+  const n=Number(c);if(c===undefined||isNaN(n))fail();return n};
+ try{const v=expr();return i==t.length&&isFinite(v)?v:NaN}catch(e){return NaN}
+}
+const fmt=n=>String(Math.round(n*1000)/1000);
+
+let n=0;
+G.forEach(([title,list,unit],g)=>{
+ $('list').insertAdjacentHTML('beforeend',`<h2 style="color:${C[g][0]}">${title}</h2><div id="g${g}"></div>`);
+ list.forEach(([icon,name,a,b])=>{
+  [a,b]=C[g];
+  const s=(days[day]||{})[name]||{},el=document.createElement('div');
+  el.className='row';el.style.cssText=`--a:${a};--b:${b};animation-delay:${n*.05}s`;
+  el.innerHTML=`<div class="top"><span class="ic">${icon}</span><span class="name">${name}</span></div><div class="line"><input inputmode="none" aria-label="${name}"><div class="res"></div><span class="unit"></span></div>`;
+  const it={g,icon,name,a,b,el,unit:name.startsWith('لیگ')?'عدد':'کلو',input:el.querySelector('input'),res:el.querySelector('.res'),tag:el.querySelector('.unit')};
+  it.input.value=s.f??'';items.push(it);n++;
+  $('g'+g).append(el);
+  it.input.onfocus=()=>{cur?.el.classList.remove('on');cur=it;el.classList.add('on');document.body.classList.add('pad');setTimeout(()=>el.scrollIntoView({block:'start',behavior:'smooth'}),60)};
+  it.input.oninput=update;
+  const inp=it.input,sel=()=>{inp.select();inp.setSelectionRange(0,inp.value.length)};
+  inp.addEventListener('focus',()=>{sel();setTimeout(sel,0)});
+  inp.addEventListener('pointerdown',()=>{it.fresh=document.activeElement!==inp});
+  inp.addEventListener('mouseup',e=>{if(it.fresh)e.preventDefault()});
+  inp.addEventListener('click',()=>{if(it.fresh){sel();it.fresh=false}});
+ });
+});
+function update(){
+ const out={};
+ items.forEach(i=>{
+  const v=calc(i.input.value),txt=v===null?'—':isNaN(v)?'⚠️':fmt(v);
+  i.res.classList.toggle('bad',isNaN(v)&&v!==null);
+  if(i.res.textContent!=txt){i.res.textContent=txt;i.res.classList.remove('pop');void i.res.offsetWidth;i.res.classList.add('pop')}
+  i.tag.textContent=i.unit;out[i.name]={f:i.input.value};
+ });
+ if(Object.values(out).some(o=>o.f.trim()))days[day]=out;else delete days[day];
+ Object.keys(days).sort().slice(0,-30).forEach(k=>delete days[k]);
+ try{localStorage.setItem(KEY,JSON.stringify({days}))}catch(e){}
+}
+
+['7','8','9','⌫','C','4','5','6','×','÷','1','2','3','+','-','0','.','(',')','↓','{','}','[',']','✓'].forEach(k=>{
+ const b=document.createElement('button');b.textContent=k;
+ b.className='⌫C'.includes(k)?'del':'×÷+-'.includes(k)?'op':'(){}[]'.includes(k)?'br':'↓✓'.includes(k)?'ok':'';
+ b.onpointerdown=e=>e.preventDefault();
+ b.onclick=()=>{
+  if(!cur)return;const f=cur.input;
+  if(k=='✓'){f.blur();document.body.classList.remove('pad');cur.el.classList.remove('on');return}
+  if(k=='↓'){items[(items.indexOf(cur)+1)%items.length].input.focus({preventScroll:true});return}
+  let s=f.selectionStart,e=f.selectionEnd;
+  if(k=='C')f.value='';
+  else if(k=='⌫')f.setRangeText('',s==e?Math.max(0,s-1):s,e,'end');
+  else f.setRangeText(k,s,e,'end');
+  f.focus({preventScroll:true});update();
+ };
+ $('pad').append(b);
+});
+
+const shut=()=>{cur?.input.blur();cur?.el.classList.remove('on');document.body.classList.remove('pad')};
+const x=document.createElement('button');x.id='shut';x.textContent='✖ کیلکولیٹر بند کریں';x.onclick=shut;$('pad').prepend(x);
+addEventListener('click',e=>{if(!e.target.closest('.row,#pad,.spark'))shut()});
+addEventListener('click',e=>{
+ if(!e.target.closest('button,.row'))return;
+ for(let k=0;k<10;k++){
+  const p=document.createElement('i');p.className='spark';
+  p.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;background:hsl(${k*36},100%,65%)`;
+  document.body.append(p);
+  p.animate([{},{transform:`translate(${Math.cos(k*.63)*60}px,${Math.sin(k*.63)*60}px) scale(0)`}],500).onfinish=()=>p.remove();
+ }
+});
+
+const pad2=n=>String(n).padStart(2,'0'),toISO=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()),at=d=>new Date(d+'T12:00');
+let vm=null;
+function drawDate(){const d=at(day),L=(o)=>d.toLocaleDateString('en-GB',o);$('dd').textContent=d.getDate();$('dtxt').textContent=L({weekday:'long'});$('dsub').textContent=L({month:'long',year:'numeric'})}
+function setDay(d){day=d;const r=days[day]||{};items.forEach(i=>i.input.value=r[i.name]?.f??'');drawDate();update()}
+const step=k=>{shut();const d=at(day);d.setDate(d.getDate()+k);setDay(toISO(d))};
+function drawCal(){const y=vm.getFullYear(),m=vm.getMonth(),f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();
+ $('cm').textContent=vm.toLocaleDateString('en-GB',{month:'long',year:'numeric'});let h='';for(let k=0;k<f;k++)h+='<i></i>';
+ for(let k=1;k<=n;k++){const d=y+'-'+pad2(m+1)+'-'+pad2(k);h+=`<button data-d="${d}" class="${d==day?'sel ':''}${d==iso?'tod ':''}${days[d]?'has':''}">${k}</button>`}$('cg').innerHTML=h}
+const closeCal=()=>$('cal').classList.remove('open');
+$('dprev').onclick=()=>step(-1);$('dnext').onclick=()=>step(1);
+$('dbtn').onclick=()=>{shut();vm=at(day);vm.setDate(1);drawCal();$('cal').classList.add('open')};
+$('cp').onclick=()=>{vm.setMonth(vm.getMonth()-1);drawCal()};$('cn').onclick=()=>{vm.setMonth(vm.getMonth()+1);drawCal()};
+$('cg').onclick=e=>{const b=e.target.closest('button');if(b){setDay(b.dataset.d);closeCal()}};
+$('ct').onclick=()=>{setDay(iso);closeCal()};$('cx').onclick=closeCal;$('cal').onclick=e=>{if(e.target.id=='cal')closeCal()};
+drawDate();
+const dateText=()=>new Date(day+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+let blob=null;
+async function makeImage(){
+ try{await Promise.all([document.fonts.load('700 60px "Noto Nastaliq Urdu"','چکن'),document.fonts.load('800 80px Outfit')])}catch(e){}
+ const W=2048,H=260+G.length*160+items.length*200;
+ const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const grad=(x0,y0,x1,y1,cols)=>{const g=x.createLinearGradient(x0,y0,x1,y1);cols.forEach((col,i)=>g.addColorStop(i/(cols.length-1),col));return g};
+ const box=(px,py,w,h,r,fill)=>{x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.fillStyle=fill;x.fill()};
+ const text=(s,px,py,size,align='center',color='#fff',en=false,max=1900)=>{x.font=en?`800 ${size}px Outfit,sans-serif`:`700 ${size}px "Noto Nastaliq Urdu",serif`;x.direction=en?'ltr':'rtl';x.textAlign=align;x.textBaseline='middle';x.fillStyle=color;x.fillText(s,px,py,max)};
+ x.fillStyle='#fff';x.fillRect(0,0,W,H);
+ box(80,60,1888,140,70,'#1a1040');text(dateText(),W/2,132,70,'center','#fff',true);
+ let y=240;
+ G.forEach(([title],g)=>{
+  text(title,W/2,y+75,72,'center',C[g][0]);y+=160;
+  items.filter(i=>i.g==g).forEach(i=>{
+   const v=calc(i.input.value);
+   box(80,y,1888,180,44,grad(80,0,1968,0,[i.a,i.b]));
+   box(1800,y+22,136,136,32,'#fff');text(i.icon,1868,y+94,88,'center','#000',true);
+   text(i.name,1760,y+90,60,'right','#fff',false,700);
+   const f=i.input.value.trim(),res=Number.isFinite(v)?fmt(v):'—';
+   let px=130;
+   if(f&&f!==res){x.font='800 58px Outfit,sans-serif';const w=Math.min(x.measureText(f+'  =').width,460);text(f+'  =',px,y+94,58,'left','#fff',true,460);px+=w+30}
+   text(res,px,y+92,96,'left','#fff',true,820-px);
+   const rw=Math.min(x.measureText(res).width,820-px);
+   text(i.unit,px+rw+28,y+90,48,'left');y+=200;
+  });
+ });
+ return c;
+}
+$('save').onclick=async()=>{
+ document.body.classList.remove('pad');
+ const c=await makeImage();
+ c.toBlob(b=>{
+  if(!b)return alert('تصویر نہیں بن سکی، دوبارہ کوشش کریں');
+  blob=b;const url=URL.createObjectURL(b);
+  $('img').src=c.toDataURL('image/jpeg',.95);$('view').style.display='block';
+  const a=document.createElement('a');a.href=url;a.download='gosht-hisab.jpg';document.body.append(a);a.click();a.remove();
+ },'image/jpeg',.95);
+};
+$('share').onclick=async()=>{
+ const file=new File([blob],'gosht-hisab.jpg',{type:'image/jpeg'});
+ if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}}
+ else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click()}
+};
+$('wa').onclick=async()=>{
+ shut();const c=await makeImage();
+ c.toBlob(async b=>{
+  if(!b)return alert('تصویر نہیں بن سکی، دوبارہ کوشش کریں');
+  const file=new File([b],'gosht-hisab-'+day+'.jpg',{type:'image/jpeg'});
+  const preview=()=>{blob=b;$('img').src=c.toDataURL('image/jpeg',.95);$('view').style.display='block'};
+  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')preview()}}
+  else preview();
+ },'image/jpeg',.95);
+};
+$('close').onclick=()=>$('view').style.display='none';
+$('clear').onclick=function(){
+ if(!this.dataset.sure){this.dataset.sure=1;this.textContent='دوبارہ دبائیں';setTimeout(()=>{delete this.dataset.sure;this.textContent='🗑️ سب صاف'},3000);return}
+ items.forEach(i=>i.input.value='');update();
+};
+update();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
+</script>
+</body>
+</html>
